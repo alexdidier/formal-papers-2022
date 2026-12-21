@@ -46,7 +46,15 @@ All declarations are in the namespace `Papers.arxiv_2202_13763`.
 Lemma 1 is cited in the paper without proof. Here it is proved in full, by Gaussian sign rounding.
 
 `scalarSystem_regret` in [`Examples.lean`](Papers/arxiv_2202_13763/Examples.lean) applies Theorems 1
-and 2 to the scalar system $x_1 = x_0 + u_0 + w_0$, so their hypotheses can be satisfied.
+and 2 to the scalar system $x_1 = x_0 + u_0 + w_0$, so their hypotheses can be satisfied. On the
+same system, `scalarSystem_optCost` computes $J^*(0, 1) = 1/2$, and `scalarSystem_numeric_pos` shows
+that the optimal non-causal cost, the worst-case regrets of every causal controller and both optimal
+regrets are positive for $x_0 = 0$ (at least $1/2$), and that
+$\sigma_{\min}(\operatorname{diag}(1, 2)) > 0$, an instance of `sigmaMin_pos`
+($\sigma_{\min}(G) > 0$ for every positive definite $G$), so that none of these infima and suprema
+collapses to $0$. `scalarSystem_isTightened` gives a controller, $u_k = -x_k/2$, whose system
+response satisfies (21) for $H_x = H_u = 1/2$, $P = 1$ and $x_0 = 1$, with a non-zero closed-loop
+state and input sequence.
 
 ### Not formalized
 

@@ -20,6 +20,7 @@ which they give for the quadratic form of a positive semidefinite matrix.
 * `sigmaMax`, `sigmaMin`: the largest and the smallest singular value.
 * `dotProduct_mulVec_le_sigmaMax`, `exists_dotProduct_mulVec_eq_sigmaMax`,
   `sigmaMin_mul_le_dotProduct_mulVec`: the bounds, and attainment of the upper one.
+* `sigmaMin_pos`: `σ_min(G) > 0` for a positive definite `G`.
 -/
 
 public section
@@ -91,6 +92,16 @@ theorem sigmaMin_mul_le_dotProduct_mulVec {G : Matrix ι ι ℝ} (hG : G.PosSemi
   rw [h1, h2, Finset.mul_sum]
   exact Finset.sum_le_sum fun i _ ↦
     mul_le_mul_of_nonneg_right (sigmaMin_le_eigenvalues hG i) (sq_nonneg _)
+
+/-- `σ_min(G) > 0` for `G ≻ 0`. -/
+theorem sigmaMin_pos [Nonempty ι] {G : Matrix ι ι ℝ} (hG : G.PosDef) : 0 < sigmaMin G := by
+  have hpos : 0 < Fintype.card ι := Fintype.card_pos
+  rw [sigmaMin, show Fintype.card ι - 1 =
+      ((⟨Fintype.card ι - 1, by omega⟩ : Fin (Fintype.card ι)) : ℕ) from rfl,
+    hG.posSemidef.singularValues_eq_eigenvalues₀]
+  have h := hG.eigenvalues_pos
+    (Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card ι)) ⟨Fintype.card ι - 1, by omega⟩)
+  simpa [Matrix.IsHermitian.eigenvalues] using h
 
 /-- The bound `xᵀ G x ≤ σ_max(G) ‖x‖²` is attained at a unit vector. -/
 theorem exists_dotProduct_mulVec_eq_sigmaMax [Nonempty ι] {G : Matrix ι ι ℝ}
